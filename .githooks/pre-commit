@@ -1,0 +1,18 @@
+#!/bin/sh
+set -e
+
+staged_go=$(git diff --cached --name-only --diff-filter=ACMR -- '*.go')
+if [ -n "$staged_go" ]; then
+    unformatted=$(gofmt -l $staged_go)
+    if [ -n "$unformatted" ]; then
+        echo "ERROR: Go files are not formatted with gofmt:" >&2
+        printf '%s\n' "$unformatted" >&2
+        echo "Run: gofmt -w ." >&2
+        exit 1
+    fi
+fi
+
+staged_web=$(git diff --cached --name-only --diff-filter=ACMR -- '*.ts' '*.tsx' '*.js' '*.jsx' '*.css' '*.json' '*.md' '*.yaml' '*.yml')
+if [ -n "$staged_web" ] && command -v pnpm >/dev/null 2>&1; then
+    pnpm exec vp check
+fi

@@ -63,13 +63,16 @@ flowchart TD
     Scope -->|"Major (Fullstack / Refactor Besar)"| Major["Plan (/plan /grill-me) + Subagent (research/self)"]
 
     Direct --> CheckMinor["Targeted Check (vp check / go test -run / vp test <file>)"]
-    Layer --> CheckLayer["Layer Check (Backend atau Frontend)"]
-    Major --> CheckFull["Full Gate (go vet, pnpm test, types:check, check, test:fullstack)"]
+    Layer --> CheckLayer["Layer Check + Self-Review"]
+    Major --> Review["Self-Review (Security, Anti-Slop UI, States, Console)"]
+    Review --> CheckFull["Full Gate (go vet, pnpm test, types:check, check, test:fullstack)"]
 
-    CheckMinor --> Git["Conventional Commit (.githooks/commit-msg) & PR"]
+    CheckMinor --> Git["Git Hooks (pre-commit + commit-msg) & PR"]
     CheckLayer --> Git
     CheckFull --> Git
 ```
+
+Standar kualitas AI & developer tersimpan mandiri di [.agents/skills/](.agents/skills/) (termasuk `backend-engineering-standards` untuk keamanan/validasi/persistence nyata dan `frontend-design-anti-slop` untuk UI non-generik, state lengkap, serta browser check).
 
 ---
 
@@ -168,7 +171,7 @@ Frontend menggunakan **Tailwind CSS v4** ([resources/css/app.css](resources/css/
 
 ## Commit Convention & Kontribusi
 
-Repo ini menggunakan **Conventional Commits** yang divalidasi otomatis oleh Git hook [.githooks/commit-msg](.githooks/commit-msg) (aktif otomatis saat `pnpm install`):
+Repo ini menggunakan **Conventional Commits** serta **pre-commit check** (`gofmt` & `vp check`) yang divalidasi otomatis oleh Git hooks [.githooks/pre-commit](.githooks/pre-commit) dan [.githooks/commit-msg](.githooks/commit-msg) (aktif otomatis saat `pnpm install`):
 
 ```text
 <type>(<scope>): <deskripsi singkat>

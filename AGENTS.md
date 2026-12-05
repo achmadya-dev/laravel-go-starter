@@ -50,20 +50,22 @@ Match workflow depth and test scope to the size of the change:
 - Follow **Conventional Commits**: `<type>(<scope>): <description>` (or `<type>: <description>`).
 - Allowed types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
 - Recommended scopes: `api`, `web`, `auth`, `db`, `ui`, `e2e`, `docker`, `deps`.
-- Enforced locally by `.githooks/commit-msg` (`core.hooksPath=.githooks`, configured automatically via `pnpm install`).
+- Enforced locally by `.githooks/commit-msg` and `.githooks/pre-commit` (`core.hooksPath=.githooks`, configured automatically via `pnpm install`).
 
 ## Skills
 
 Load the relevant skill under `.agents/skills/` when working on these areas:
 
 - `writing-laravel-go-apps` — Locating version-matched framework docs, application structure, resource handlers, action functions, and Go style.
+- `backend-engineering-standards` — Security, validation, real persistence (no stubs), `APP_MODE` safety, and behavior test coverage.
 - `database-and-models` — Models, queries, relationships, forward-only migrations, schema builder, and factories.
 - `validation-and-input` — Typed request bodies (`r.Validate`), query structs (`r.Query`), `validation.For` rules, and custom rules.
 - `auth-and-authorization` — Session/request authentication, `models.CurrentUser`, `auth.Ability` policies, and permission checks.
 - `queues-and-workflows` — Queued jobs, durable workflows, events, listeners, and scheduled tasks.
 - `testing-laravel-go-apps` — Writing feature tests, database/factory/seeder setup, faking subsystems, and testing jobs and scheduled code directly.
 - `inertia-frontend` — Building Inertia v3 + React + TypeScript pages, forms, shared props, `shadcn/ui`, and Vite Plus assets.
+- `frontend-design-anti-slop` — Anti-AI-slop UI guardrails, `app.css` token discipline, Loading/Empty/Error states, and browser verification loop.
 - `frontend-and-e2e-testing` — Writing frontend Vitest unit/component tests (`vp test`) and Playwright fullstack E2E tests (`tests/e2e/`).
 - `multi-mode-and-deployment` — Managing `APP_MODE` (`fullstack` / `backend`), `compose.yaml`, multi-target `Dockerfile`, and production env.
-- `ai-development-workflow` — End-to-end AI coding workflow (plan, research, implement by layer, and verification gates).
+- `ai-development-workflow` — End-to-end AI coding workflow (plan, research, implement by layer, self-review, and verification gates).
 - `upgrading-laravel-go` — Upgrading `go.laravel.com` to the latest release and applying applicable changes from the bundled `docs/upgrade.md`.
