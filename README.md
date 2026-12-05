@@ -180,6 +180,7 @@ Repo ini menggunakan **Conventional Commits** serta **pre-commit check** (`gofmt
 - **Type**: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`
 - **Scope (opsional)**: `api`, `web`, `auth`, `db`, `ui`, `e2e`, `docker`, `deps`
 - **Template GitHub**: Bug report, Feature request, dan Pull Request template tersedia di [.github/](.github/).
+- **Architecture Decision Records (ADR)**: Keputusan arsitektur utama tercatat di [docs/adr/](docs/adr/).
 
 ---
 
