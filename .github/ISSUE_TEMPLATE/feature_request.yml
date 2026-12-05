@@ -1,0 +1,32 @@
+name: Feature Request
+description: Usulkan fitur baru atau peningkatan arsitektur
+title: 'feat: '
+labels: ['enhancement']
+body:
+    - type: textarea
+      id: summary
+      attributes:
+          label: Ringkasan Fitur
+          description: Jelaskan fitur yang diinginkan dan masalah yang diselesaikan.
+      validations:
+          required: true
+
+    - type: checkboxes
+      id: layers
+      attributes:
+          label: Layer Terdampak
+          options:
+              - label: Backend Go (routes / handlers / models / migrations)
+              - label: Frontend React (Inertia / shadcn/ui / Tailwind)
+              - label: Testing (Go feature test / Vitest / Playwright E2E)
+              - label: Infra / Deploy (Docker / compose / Makefile)
+
+    - type: textarea
+      id: acceptance
+      attributes:
+          label: Kriteria Selesai (Acceptance Criteria)
+          placeholder: |
+              - [ ] Endpoint / halaman berfungsi sesuai spesifikasi
+              - [ ] Test backend / frontend / E2E lulus
+      validations:
+          required: true

@@ -148,6 +148,20 @@ Frontend menggunakan **Tailwind CSS v4** ([resources/css/app.css](resources/css/
 
 ---
 
+## Commit Convention & Kontribusi
+
+Repo ini menggunakan **Conventional Commits** yang divalidasi otomatis oleh Git hook [.githooks/commit-msg](.githooks/commit-msg) (aktif otomatis saat `pnpm install`):
+
+```text
+<type>(<scope>): <deskripsi singkat>
+```
+
+- **Type**: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`
+- **Scope (opsional)**: `api`, `web`, `auth`, `db`, `ui`, `e2e`, `docker`, `deps`
+- **Template GitHub**: Bug report, Feature request, dan Pull Request template tersedia di [.github/](.github/).
+
+---
+
 ## Learning Laravel
 
 Laravel for Go has extensive and thorough [documentation](https://laravel.com/go/docs), making it a breeze to get started with the framework. If you're new to Laravel for Go, start with the [installation guide](https://laravel.com/go/docs/installation).

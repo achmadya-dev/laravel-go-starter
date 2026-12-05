@@ -38,6 +38,13 @@ This is a full-stack Laravel for Go application with an Inertia + React + TypeSc
 - Write expressive, direct, idiomatic Go. Favor clear domain names, short cohesive functions, and shallow structure over layers of indirection (no speculative repositories or abstract wrappers). Use comments sparingly—only for a non-obvious *why*, never to narrate what the code does.
 - Keep tests straightforward and focused on app behavior. Write HTTP feature tests (`client.Get`, `client.Post`, etc.) with subsystem fakes (`queuetest.New`, `mailtest.New`, etc.), and test jobs, listeners, and scheduled logic directly in their own test files. Verify changes with real tests rather than throwaway scripts, and do not test framework behavior itself.
 
+## Commit Convention
+
+- Follow **Conventional Commits**: `<type>(<scope>): <description>` (or `<type>: <description>`).
+- Allowed types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
+- Recommended scopes: `api`, `web`, `auth`, `db`, `ui`, `e2e`, `docker`, `deps`.
+- Enforced locally by `.githooks/commit-msg` (`core.hooksPath=.githooks`, configured automatically via `pnpm install`).
+
 ## Skills
 
 Load the relevant skill under `.agents/skills/` when working on these areas:

@@ -1,0 +1,51 @@
+name: Bug Report
+description: Laporkan bug atau perilaku tidak sesuai pada backend, frontend, atau fullstack
+title: 'fix: '
+labels: ['bug']
+body:
+    - type: textarea
+      id: description
+      attributes:
+          label: Deskripsi Bug
+          description: Jelaskan masalah yang terjadi secara singkat dan jelas.
+      validations:
+          required: true
+
+    - type: dropdown
+      id: mode
+      attributes:
+          label: Mode Aplikasi
+          options:
+              - fullstack (APP_MODE=fullstack)
+              - backend (APP_MODE=backend)
+              - frontend (Vite dev / Nginx static)
+      validations:
+          required: true
+
+    - type: textarea
+      id: steps
+      attributes:
+          label: Langkah Reproduksi
+          placeholder: |
+              1. Jalankan `...`
+              2. Buka `/...`
+              3. Error muncul: `...`
+      validations:
+          required: true
+
+    - type: textarea
+      id: expected
+      attributes:
+          label: Perilaku yang Diharapkan
+      validations:
+          required: true
+
+    - type: textarea
+      id: environment
+      attributes:
+          label: Environment
+          placeholder: |
+              - OS:
+              - Go version:
+              - Node / pnpm version:
+              - Docker / PostgreSQL:

@@ -17,7 +17,8 @@
         "test:fullstack": "pnpm exec playwright test",
         "types:check": "tsc --noEmit",
         "check": "vp check",
-        "check:fix": "vp check --fix"
+        "check:fix": "vp check --fix",
+        "prepare": "git config core.hooksPath .githooks || true"
     },
     "dependencies": {
         "@inertiajs/react": "^3.8.0",
