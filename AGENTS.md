@@ -48,5 +48,8 @@ Load the relevant skill under `.agents/skills/` when working on these areas:
 - `auth-and-authorization` — Session/request authentication, `models.CurrentUser`, `auth.Ability` policies, and permission checks.
 - `queues-and-workflows` — Queued jobs, durable workflows, events, listeners, and scheduled tasks.
 - `testing-laravel-go-apps` — Writing feature tests, database/factory/seeder setup, faking subsystems, and testing jobs and scheduled code directly.
-- `inertia-frontend` — Building Inertia v3 + React + TypeScript pages, forms, shared props, and Vite Plus assets.
+- `inertia-frontend` — Building Inertia v3 + React + TypeScript pages, forms, shared props, `shadcn/ui`, and Vite Plus assets.
+- `frontend-and-e2e-testing` — Writing frontend Vitest unit/component tests (`vp test`) and Playwright fullstack E2E tests (`tests/e2e/`).
+- `multi-mode-and-deployment` — Managing `APP_MODE` (`fullstack` / `backend`), `compose.yaml`, multi-target `Dockerfile`, and production env.
+- `ai-development-workflow` — End-to-end AI coding workflow (plan, research, implement by layer, and verification gates).
 - `upgrading-laravel-go` — Upgrading `go.laravel.com` to the latest release and applying applicable changes from the bundled `docs/upgrade.md`.
