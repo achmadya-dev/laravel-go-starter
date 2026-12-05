@@ -15,6 +15,7 @@
         "test:backend": "go test ./...",
         "test:frontend": "vp test run",
         "test:fullstack": "pnpm exec playwright test",
+        "test:fullstack:capture": "E2E_CAPTURE=1 pnpm exec playwright test",
         "types:check": "tsc --noEmit",
         "check": "vp check",
         "check:fix": "vp check --fix",
