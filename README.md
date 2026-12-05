@@ -57,15 +57,18 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    Req["1. Request / GitHub Issue"] --> Clarify["2. Desain & Klarifikasi (/plan atau /grill-me)"]
-    Clarify --> Skills["3. Baca Repo Skills (.agents/skills/) & Docs go.laravel.com"]
-    Skills --> Scope{"4. Kompleksitas Task?"}
-    Scope -->|"Task Luas / Paralel (/teamwork)"| Sub["Delegasi Subagent (research / self)"]
-    Scope -->|"Task Terarah"| Direct["Eksekusi Langsung"]
-    Sub --> Impl["5. Implementasi per Layer (Backend Go + Frontend React + E2E)"]
-    Direct --> Impl
-    Impl --> Gate["6. Verification Gate (go vet, pnpm test, types:check, check, test:fullstack)"]
-    Gate -->|"Lulus"| Git["7. Conventional Commit (.githooks/commit-msg) & Push / PR"]
+    Req["1. Request / GitHub Issue"] --> Scope{"2. Skala Perubahan?"}
+    Scope -->|"Minor (1-2 file / docs / styling)"| Direct["Eksekusi Langsung (tanpa subagent/plan)"]
+    Scope -->|"Medium (1 Layer: Go atau React)"| Layer["Baca Docs & Sibling -> Implement Layer"]
+    Scope -->|"Major (Fullstack / Refactor Besar)"| Major["Plan (/plan /grill-me) + Subagent (research/self)"]
+
+    Direct --> CheckMinor["Targeted Check (vp check / go test -run / vp test <file>)"]
+    Layer --> CheckLayer["Layer Check (Backend atau Frontend)"]
+    Major --> CheckFull["Full Gate (go vet, pnpm test, types:check, check, test:fullstack)"]
+
+    CheckMinor --> Git["Conventional Commit (.githooks/commit-msg) & PR"]
+    CheckLayer --> Git
+    CheckFull --> Git
 ```
 
 ---
