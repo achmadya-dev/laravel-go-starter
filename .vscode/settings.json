@@ -1,0 +1,27 @@
+{
+    "go.toolsManagement.autoUpdate": true,
+    "go.formatTool": "gofmt",
+    "go.useLanguageServer": true,
+    "[go]": {
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit"
+        }
+    },
+    "typescript.tsdk": "node_modules/typescript/lib",
+    "tailwindCSS.experimental.configFile": "resources/css/app.css",
+    "files.watcherExclude": {
+        "**/node_modules/**": true,
+        "**/public/build/**": true,
+        "**/storage/framework/air*/**": true,
+        "**/playwright-report/**": true,
+        "**/test-results/**": true
+    },
+    "search.exclude": {
+        "**/node_modules": true,
+        "**/public/build": true,
+        "**/storage/framework/air*": true,
+        "**/playwright-report": true,
+        "**/test-results": true
+    }
+}
