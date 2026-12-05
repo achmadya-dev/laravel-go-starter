@@ -53,6 +53,21 @@ flowchart TD
     Deploy -->|"Frontend-only"| ImgFE["make docker-frontend"]
 ```
 
+### 3. Workflow AI Development (`.agents/skills/` & `AGENTS.md`)
+
+```mermaid
+flowchart TD
+    Req["1. Request / GitHub Issue"] --> Clarify["2. Desain & Klarifikasi (/plan atau /grill-me)"]
+    Clarify --> Skills["3. Baca Repo Skills (.agents/skills/) & Docs go.laravel.com"]
+    Skills --> Scope{"4. Kompleksitas Task?"}
+    Scope -->|"Task Luas / Paralel (/teamwork)"| Sub["Delegasi Subagent (research / self)"]
+    Scope -->|"Task Terarah"| Direct["Eksekusi Langsung"]
+    Sub --> Impl["5. Implementasi per Layer (Backend Go + Frontend React + E2E)"]
+    Direct --> Impl
+    Impl --> Gate["6. Verification Gate (go vet, pnpm test, types:check, check, test:fullstack)"]
+    Gate -->|"Lulus"| Git["7. Conventional Commit (.githooks/commit-msg) & Push / PR"]
+```
+
 ---
 
 ## Prasyarat Lokal

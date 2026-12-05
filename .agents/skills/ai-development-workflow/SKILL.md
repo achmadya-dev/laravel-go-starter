@@ -5,6 +5,19 @@ description: Standard AI development workflow for planning, researching, impleme
 
 # AI Development Workflow
 
+```mermaid
+flowchart TD
+    Req["1. User Request / Issue"] --> Plan["2. Plan & Clarify (/plan atau /grill-me)"]
+    Plan --> Research["3. Research Codebase & go.laravel.com Docs (subagent: research)"]
+    Research --> Split{"4. Implement by Layer"}
+    Split -->|"Backend Go"| BE["Migration -> Model -> Handler -> Feature Test"]
+    Split -->|"Frontend React"| FE["shadcn/ui -> Inertia Page -> Vitest Test"]
+    BE --> E2E["5. Fullstack E2E Spec (tests/e2e/)"]
+    FE --> E2E
+    E2E --> Gate["6. Verification Gate: go vet, pnpm test, types:check, check, test:fullstack"]
+    Gate --> Commit["7. Conventional Commit (.githooks/commit-msg) & PR"]
+```
+
 Follow this end-to-end loop when building features or refactoring in this repository:
 
 ## 1. Plan & Clarify
